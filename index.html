@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODS 13 - Ação Contra a Mudança Global do Clima</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <!-- CSS embutido temporariamente para garantir carregamento -->
+    <style>
+/* Reset e configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary: #249f5d;
+    --secondary: #1c7c47;
+    --accent: #ff9f1c;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --gray: #6c757d;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://images.unsplash.com/photo-1569163139394-de44cb2c8cb7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 5rem 0;
+    margin-bottom: 2rem;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #e68a00;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Sections */
+section {
+    padding: 4rem 0;
+}
+
+section:nth-child(even) {
+    background-color: white;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--primary);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--accent);
+    margin: 10px auto;
+}
+
+/* Cards */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-header {
+    background-color: var(--primary);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Quiz */
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-question {
+    margin-bottom: 2rem;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.quiz-option {
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.quiz-option:hover {
+    background-color: #e9ecef;
+}
+
+.quiz-option.selected {
+    background-color: var(--primary);
+    color: white;
+}
+
+.quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+}
+
+.quiz-result {
+    text-align: center;
+    padding: 2rem;
+}
+
+.quiz-result h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.quiz-result p {
+    margin-bottom: 1.5rem;
+}
+
+/* Simulador */
+.simulator-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.simulator-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.simulator-result {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 5px;
+    margin-top: 2rem;
+}
+
+.simulator-result h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+/* Gráficos */
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.chart-wrapper {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Dados comparativos */
+.comparative-data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.data-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.data-card i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.data-card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+/* Curiosidades */
+.curiosities-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.curiosity-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.curiosity-card::before {
+    content: '!';
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-section a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--accent);
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.social-links a:hover {
+    background-color: var(--accent);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .simulator-form {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <h1>ODS 13 - Ação Climática</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                    <li><a href="#simulador">Simulador</a></li>
+                    <li><a href="#graficos">Gráficos</a></li>
+                    <li><a href="#dados">Dados</a></li>
+                    <li><a href="#curiosidades">Curiosidades</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Combate às Alterações Climáticas</h2>
+            <p>O Objetivo de Desenvolvimento Sustentável 13 visa tomar medidas urgentes para combater as mudanças climáticas e seus impactos.</p>
+            <a href="#sobre" class="btn">Saiba Mais</a>
+        </div>
+    </section>
+
+    <!-- Sobre a ODS 13 -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre a ODS 13</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>O que é a ODS 13?</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>O Objetivo de Desenvolvimento Sustentável 13 faz parte da Agenda 2030 da ONU e tem como objetivo tomar medidas urgentes para combater a mudança climática e seus impactos.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Metas Principais</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Reforçar a resiliência e a capacidade de adaptação a riscos relacionados ao clima</li>
+                            <li>Integrar medidas da mudança do clima nas políticas, estratégias e planejamentos nacionais</li>
+                            <li>Melhorar a educação e a conscientização sobre mudança climática</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Por que é importante?</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>As mudanças climáticas afetam todos os países, causando impactos econômicos, ambientais e sociais. Ações urgentes são necessárias para evitar consequências catastróficas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz">
+        <div class="container">
+            <h2 class="section-title">Teste seus conhecimentos</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h3 id="question-text">Pergunta 1: Qual é o principal gás responsável pelo efeito estufa?</h3>
+                </div>
+                <div class="quiz-options" id="quiz-options">
+                    <!-- As opções serão inseridas via JavaScript -->
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn" id="prev-btn" disabled>Anterior</button>
+                    <button class="btn" id="next-btn">Próxima</button>
+                </div>
+                <div class="quiz-result" id="quiz-result" style="display: none;">
+                    <h3>Resultado do Quiz</h3>
+                    <p>Você acertou <span id="score">0</span> de <span id="total">0</span> perguntas!</p>
+                    <button class="btn" id="restart-btn">Refazer Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulador de Consumo Residencial -->
+    <section id="simulador">
+        <div class="container">
+            <h2 class="section-title">Simulador de Consumo Residencial</h2>
+            <div class="simulator-container">
+                <p>Calcule a sua pegada de carbono residencial e veja como você pode reduzir seu impacto no meio ambiente.</p>
+                
+                <div class="simulator-form">
+                    <div class="form-group">
+                        <label for="energy">Consumo mensal de energia (kWh):</label>
+                        <input type="number" id="energy" min="0" value="200">
+                    </div>
+                    <div class="form-group">
+                        <label for="water">Consumo mensal de água (m³):</label>
+                        <input type="number" id="water" min="0" value="15">
+                    </div>
+                    <div class="form-group">
+                        <label for="transport">Quilômetros percorridos por mês:</label>
+                        <input type="number" id="transport" min="0" value="500">
+                    </div>
+                    <div class="form-group">
+                        <label for="waste">Quantidade de resíduos (kg/mês):</label>
+                        <input type="number" id="waste" min="0" value="30">
+                    </div>
+                </div>
+                
+                <button class="btn" id="calculate-btn">Calcular Pegada de Carbono</button>
+                
+                <div class="simulator-result" id="simulator-result" style="display: none;">
+                    <h3>Sua Pegada de Carbono</h3>
+                    <p>Sua pegada de carbono mensal é de aproximadamente <span id="carbon-result">0</span> kg de CO₂.</p>
+                    <p>Para reduzir seu impacto, considere:</p>
+                    <ul>
+                        <li>Utilizar lâmpadas LED e eletrodomésticos eficientes</li>
+                        <li>Reduzir o tempo no banho e consertar vazamentos</li>
+                        <li>Utilizar transporte público ou bicicleta quando possível</li>
+                        <li>Separar e reciclar seus resíduos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gráficos -->
+    <section id="graficos">
+        <div class="container">
+            <h2 class="section-title">Evolução das Emissões de CO₂</h2>
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <canvas id="worldChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="brazilChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dados Comparativos -->
+    <section id="dados">
+        <div class="container">
+            <h2 class="section-title">Dados Comparativos</h2>
+            <div class="comparative-data">
+                <div class="data-card">
+                    <i class="fas fa-industry"></i>
+                    <h3>Emissões Globais</h3>
+                    <p>36,8 bilhões de toneladas de CO₂ em 2022</p>
+                </div>
+                <div class="data-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Desmatamento</h3>
+                    <p>10 milhões de hectares perdidos anualmente</p>
+                </div>
+                <div class="data-card">
+                    <i class="fas fa-temperature-high"></i>
+                    <h3>Aumento da Temperatura</h3>
+                    <p>1,1°C acima dos níveis pré-industriais</p>
+                </div>
+                <div class="data-card">
+                    <i class="fas fa-water"></i>
+                    <h3>Nível do Mar</h3>
+                    <p>Subiu 20 cm desde 1900</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curiosidades -->
+    <section id="curiosidades">
+        <div class="container">
+            <h2 class="section-title">Curiosidades sobre Mudanças Climáticas</h2>
+            <div class="curiosities-container">
+                <div class="curiosity-card">
+                    <h3>O Ártico está aquecendo</h3>
+                    <p>O Ártico está aquecendo duas vezes mais rápido do que a média global, causando o derretimento acelerado do gelo marinho.</p>
+                </div>
+                <div class="curiosity-card">
+                    <h3>Oceanos mais ácidos</h3>
+                    <p>Os oceanos absorvem cerca de 30% do CO₂ emitido, tornando-se mais ácidos e ameaçando a vida marinha.</p>
+                </div>
+                <div class="curiosity-card">
+                    <h3>Eventos climáticos extremos</h3>
+                    <p>As mudanças climáticas aumentam a frequência e intensidade de eventos climáticos extremos como furacões, secas e inundações.</p>
+                </div>
+                <div class="curiosity-card">
+                    <h3>Brasil e as emissões</h3>
+                    <p>O Brasil é o 6º maior emissor de gases de efeito estufa do mundo, principalmente devido ao desmatamento e à agropecuária.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ODS 13 - Ação Climática</h3>
+                    <p>Site educativo sobre o Objetivo de Desenvolvimento Sustentável 13 da ONU.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#sobre">Sobre a ODS 13</a></li>
+                        <li><a href="#quiz">Quiz</a></li>
+                        <li><a href="#simulador">Simulador</a></li>
+                        <li><a href="#graficos">Gráficos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">ONU Brasil</a></li>
+                        <li><a href="#">IPCC</a></li>
+                        <li><a href="#">MMA - Ministério do Meio Ambiente</a></li>
+                        <li><a href="#">Painel Brasileiro de Mudanças Climáticas</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ODS 13 - Ação Contra a Mudança Global do Clima. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
